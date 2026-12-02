@@ -27,20 +27,24 @@ OM -- UC01
 OIP -- UC01
 ADM -- UC01
 
-' Ligações de teste distribuídas/cruzadas pelos restantes casos
+' UC02: Registar utilizador (administrador)
 ADM -- UC02
-ADM -- UC03
-ADM -- UC04
-ADM -- UC08
 
-OM -- UC04
-OM -- UC06
-OM -- UC07
-OM -- UC08
-
+' UC03: Registar luminária (operador de iluminação pública)
 OIP -- UC03
+
+' UC04: Consultar luminárias (operador de iluminação pública)
 OIP -- UC04
+
+' UC05: Registar leitura de consumo (operador de iluminação pública)
 OIP -- UC05
+
+' UC06: Consultar histórico de consumo (operador de iluminação pública)
 OIP -- UC06
-OIP -- UC08
+
+' UC07: Executar simulação (operador municipal)
+OM -- UC07
+
+' UC08: Consultar alertas (operador municipal)
+OM -- UC08
 @enduml
