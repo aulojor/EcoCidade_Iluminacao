@@ -1,0 +1,46 @@
+@startuml casos_de_uso
+left to right direction
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam ranksep 80
+skinparam nodesep 35
+
+actor "Operador Municipal" as OM
+actor "Operador de iluminação pública" as OIP
+actor "Administrador" as ADM
+
+rectangle "Sistema" {
+  usecase "UC01: Autenticar utilizador." as UC01
+  usecase "UC02: Registar utilizador." as UC02
+  usecase "UC03: Registar luminária." as UC03
+  usecase "UC04: Consultar luminárias." as UC04
+  usecase "UC05: Registar leitura de consumo." as UC05
+  usecase "UC06: Consultar histórico de consumo." as UC06
+  usecase "UC07: Executar simulação." as UC07
+  usecase "UC08: Consultar alertas." as UC08
+}
+
+' UC01: Autenticar utilizador (todos)
+OM -- UC01
+OIP -- UC01
+ADM -- UC01
+
+' Ligações de teste distribuídas/cruzadas pelos restantes casos
+ADM -- UC02
+ADM -- UC03
+ADM -- UC04
+ADM -- UC08
+
+OM -- UC04
+OM -- UC06
+OM -- UC07
+OM -- UC08
+
+OIP -- UC03
+OIP -- UC04
+OIP -- UC05
+OIP -- UC06
+OIP -- UC08
+@enduml
